@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pawelb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bone: #FBF9F7;
+      --ink: #121212;
+      --grey: #6B6560;
+      --line: #E3DDD6;
+      --red: #D43F33;
+      --header: rgba(251, 249, 247, 0.85);
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bone: #121212;
+        --ink: #FBF9F7;
+        --grey: #A9A29B;
+        --line: #2E2A27;
+        --red: #E4574B;
+        --header: rgba(18, 18, 18, 0.85);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bone);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--ink); color: var(--bone); }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 6vw; }
+
+    .site-header {
+      position: fixed; inset: 0 0 auto 0; z-index: 10;
+      background: var(--header);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .inner {
+      max-width: 880px; margin: 0 auto; padding: 0 6vw; height: 56px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand, .nav a {
+      font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.22em; text-decoration: none;
+      display: inline-flex; align-items: center; min-height: 44px;
+    }
+    .nav { display: flex; gap: 20px; }
+    .nav a { color: var(--grey); letter-spacing: 0.2em; }
+    .brand:hover, .nav a:hover { color: var(--red); }
+
+    .hero { padding: 112px 0 64px; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.24em; color: var(--grey); margin: 0;
+    }
+    h1 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: 0.95;
+      letter-spacing: -0.03em; margin: 20px 0 0;
+    }
+    .intro { max-width: 34rem; font-size: 1.125rem; color: var(--grey); margin: 28px 0 0; }
+
+    section { padding: 64px 0; }
+    h2 {
+      font-family: var(--mono); font-size: 11px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.28em;
+      border-top: 1px solid var(--ink); padding-top: 16px; margin: 0;
+    }
+
+    .projects { list-style: none; margin: 24px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
+    .projects li { padding: 28px 0; border-top: 1px solid var(--line); }
+    .projects li:first-child { border-top: 0; }
+    .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+    h3 {
+      font-family: var(--serif); font-weight: 400; font-size: 1.75rem;
+      line-height: 1; letter-spacing: -0.01em; margin: 0;
+    }
+    .link {
+      font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.2em; color: var(--red); text-decoration: none; text-underline-offset: 4px;
+    }
+    .link:hover { text-decoration: underline; }
+    .desc { max-width: 34rem; font-size: 0.9375rem; color: var(--grey); margin: 12px 0 0; }
+
+    .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; }
+    .chips li {
+      border: 1px solid var(--line); padding: 8px 12px;
+      font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+    }
+
+    .hobbies { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; max-width: 36rem; column-gap: 2.5rem; }
+    .hobbies li { border-bottom: 1px solid var(--line); padding: 12px 0; font-size: 0.9375rem; color: var(--grey); }
+
+    footer { padding: 64px 0 56px; }
+    .footer-inner { border-top: 1px solid var(--ink); padding-top: 16px; }
+    .email {
+      display: inline-block; margin-top: 16px; text-decoration: none;
+      font-family: var(--serif); font-size: clamp(1.5rem, 5vw, 2.75rem);
+      line-height: 1.15; letter-spacing: -0.02em; word-break: break-word;
+    }
+    .email:hover { color: var(--red); }
+    .colophon {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 24px;
+      font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.2em; color: var(--grey);
+    }
+    .colophon a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .colophon a:hover { color: var(--red); }
+
+    @media (min-width: 640px) {
+      .hobbies { grid-template-columns: 1fr 1fr; }
+      h3 { font-size: 1.875rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="#top">pawelb</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="top">
+      <p class="eyebrow">Hobby developer</p>
+      <h1>Paweł Brzyś</h1>
+      <p class="intro">
+        I develop Discord apps, small websites, and APIs.
+        I like cats btw.
+      </p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <ul class="projects">
+        <li>
+          <div class="row">
+            <h3>topbots.pawelb.link</h3>
+
+          </div>
+          <p class="desc">TopBots is a project that ranks popular Discord bots in Poland based on the estimated number of servers. It includes information such as bot IDs, bot names, profile pictures, and the libraries used. The information is available on Gist and on a dedicated website.</p>
+          <a class="link" href="https://gist.github.com/Pawelek-dev/140917aea3c240a685fa5b059d04ca69">View project</a>
+        </li>
+        <li>
+          <div class="row">
+            <h3>Bookmarks</h3>
+          </div>
+          <p class="desc">A Discord app that lets you save messages, including photos and videos. It also lets you create special links to a specific bookmark so you can share the saved content with everyone. In a way, it’s an alternative to Discord’s default feature.</p>
+          <a class="link" href="https://bmrks.pro">View project</a>
+        </li>
+        <li>
+          <div class="row">
+            <h3>api.pawelb.link</h3>
+          </div>
+          <p class="desc">API services, ranging from simple to slightly more advanced. Some of the endpoints require an API key.</p>
+          <a class="link" href="https://api.pawelb.link">View project</a>
+        </li>
+        <li>
+          <div class="row">
+            <h3>Muse</h3>
+          </div>
+          <p class="desc">A custom Discord music bot built from scratch in TypeScript with a web dashboard, AI music chat, and Discord Activity support — delivering high-quality audio, fast playback, and server automations across thousands of communities.</p>
+          <a class="link" href="https://musebot.pro">View project</a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="chips">
+        <img src="https://skillicons.dev/icons?i=js,ts,c,cpp,ruby,html,css,linux" alt="My Skills" />
+        </a>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <div class="footer-inner">
+      <h2>Get in touch</h2>
+      <a class="email" href="mailto:hello@pawelb.link">hello@pawelb.link</a>
+      <div class="colophon">
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
